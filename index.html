@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Management &amp; To-Do List</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%235f33e1'/><path d='M8 17l5 5 11-12' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <div class="glow glow-top"></div>
+    <div class="glow glow-bottom"></div>
+
+    <header class="top-bar">
+      <div class="user-profile">
+        <div class="avatar">N</div>
+        <div class="greeting">
+          <span class="hello-text">Hello!</span>
+          <h1 class="user-name">Today's Tasks</h1>
+        </div>
+      </div>
+      <div class="date-badge" id="date-display">Dec 1</div>
+    </header>
+
+    <section class="progress-card">
+      <div class="progress-info">
+        <p class="progress-title">Your today's task<br />almost done!</p>
+        <span class="progress-tag" id="task-counter">0 Tasks</span>
+      </div>
+      <div class="progress-ring">
+        <span id="progress-percent">0%</span>
+      </div>
+    </section>
+
+    <div class="calendar-strip" id="calendar-strip">
+      <div class="day-pill">
+        <span class="month">Nov</span>
+        <span class="day-num">29</span>
+        <span class="weekday">Sun</span>
+      </div>
+      <div class="day-pill">
+        <span class="month">Nov</span>
+        <span class="day-num">30</span>
+        <span class="weekday">Mon</span>
+      </div>
+      <div class="day-pill active">
+        <span class="month">Dec</span>
+        <span class="day-num">1</span>
+        <span class="weekday">Tue</span>
+      </div>
+      <div class="day-pill">
+        <span class="month">Dec</span>
+        <span class="day-num">2</span>
+        <span class="weekday">Wed</span>
+      </div>
+      <div class="day-pill">
+        <span class="month">Dec</span>
+        <span class="day-num">3</span>
+        <span class="weekday">Thu</span>
+      </div>
+    </div>
+
+    <div class="filter-tabs">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="active">To do</button>
+      <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <form id="todo-form" class="input-group">
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="Add new task..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="add-btn" aria-label="Add task">+</button>
+    </form>
+
+    <ul id="todo-list" class="todo-list"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

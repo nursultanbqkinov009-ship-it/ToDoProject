@@ -1,0 +1,329 @@
+:root {
+  --bg-cover: #f3f0ff;
+  --card-bg: #ffffff;
+  --primary: #5f33e1;
+  --primary-light: #ede8ff;
+  --primary-hover: #4c24c4;
+  --text-main: #24252c;
+  --text-muted: #6e6a7c;
+  --shadow-card: 0 20px 50px rgba(95, 51, 225, 0.12);
+  --shadow-item: 0 6px 20px rgba(36, 37, 44, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-cover);
+  font-family: "Lexend Deca", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.app-container {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  min-height: 720px;
+  background: var(--card-bg);
+  border-radius: 34px;
+  padding: 28px 22px 32px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(55px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-top {
+  top: -60px;
+  right: -50px;
+  background: rgba(254, 232, 165, 0.55);
+}
+
+.glow-bottom {
+  bottom: 40px;
+  left: -70px;
+  background: rgba(169, 232, 245, 0.45);
+}
+
+.app-container > *:not(.glow) {
+  position: relative;
+  z-index: 1;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5f33e1, #9272f8);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hello-text {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.user-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.date-badge {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+
+.progress-card {
+  background: var(--primary);
+  border-radius: 24px;
+  padding: 20px 22px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 12px 24px rgba(95, 51, 225, 0.28);
+}
+
+.progress-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.progress-tag {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 10px;
+}
+
+.progress-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-right-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.calendar-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.day-pill {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 10px 4px;
+  text-align: center;
+  box-shadow: var(--shadow-item);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.day-pill .month,
+.day-pill .weekday {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.day-pill .day-num {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.day-pill.active {
+  background: var(--primary);
+  box-shadow: 0 8px 18px rgba(95, 51, 225, 0.3);
+}
+
+.day-pill.active .month,
+.day-pill.active .day-num,
+.day-pill.active .weekday {
+  color: #ffffff;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  padding: 6px 6px 6px 16px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-item);
+  border: 1px solid #f0edff;
+}
+
+#todo-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-main);
+}
+
+#todo-input::placeholder {
+  color: #a5a1b3;
+}
+
+.add-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(95, 51, 225, 0.35);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.add-btn:hover {
+  background: var(--primary-hover);
+  transform: scale(1.05);
+}
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.todo-list li,
+.todo-item {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-item);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.15s ease;
+}
+
+.todo-list li span,
+.todo-text {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.todo-list li.completed span,
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #a5a1b3;
+}
+
+.todo-list li button,
+.delete-btn {
+  border: none;
+  background: #ffe8ec;
+  color: #f43f5e;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.todo-list li button:hover,
+.delete-btn:hover {
+  background: #ffd1d9;
+}
